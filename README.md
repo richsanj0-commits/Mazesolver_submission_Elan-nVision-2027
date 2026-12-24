@@ -4,14 +4,10 @@
 
 An autonomous ESP32 robot that enters an unknown maze, maps it with five laser distance sensors, finds the goal and then drives the shortest known path to it.
 
-<p align="center">
-  <img src="hardware/images/robot_cad.png" width="48%" alt="Robot CAD">
-  <img src="hardware/images/pcb_top.png" width="36%" alt="Custom PCB">
-</p>
-
 | | |
 |---|---|
 | **Controller** | ESP32, C++ (Arduino, PlatformIO) |
+| **Build** | Perfboard, wired and soldered by hand |
 | **Size** | 84 x 100 mm, 34 mm wheels |
 | **Maze** | 180 mm cells, up to 16 x 16 |
 | **Algorithm** | Depth-first exploration + flood fill (BFS) shortest path |
@@ -45,11 +41,11 @@ Details: [docs/algorithm.md](docs/algorithm.md)
 | TB6612FNG | 1 | Dual motor driver |
 | VL53L0X time-of-flight sensor | 5 | Walls: left, left-front, front, right-front, right |
 | MPU6050 | 1 | Gyro for turns and straight driving |
-| 5 V 3 A buck converter | 1 | Logic and sensor supply |
-| 3S LiPo (11.1 V) with XT30 | 1 | Battery |
+| 5 V buck converter | 1 | Logic and sensor supply |
+| 3S LiPo (11.1 V) with XT60 | 1 | Battery |
 | Ball caster, push buttons, power switch | - | Support and user interface |
 
-Pinout, power and PCB: [docs/hardware.md](docs/hardware.md)
+Wiring diagram and pinout: [docs/hardware.md](docs/hardware.md)
 
 ## Repository
 
@@ -61,8 +57,7 @@ src/sensors.*         distance sensors and gyro
 src/mouse.*           straight drive, turns, wall detection
 src/main.cpp          buttons, LED and run control
 test/test_solver.cpp  solver test on a PC
-hardware/             schematic, PCB drawings and parts list
-docs/                 algorithm and hardware details
+docs/                 algorithm, wiring and pinout
 ```
 
 ## Build and run

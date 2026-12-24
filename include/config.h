@@ -2,13 +2,9 @@
 #pragma once
 #include <Arduino.h>
 
-// 0 = hand-wired robot, 1 = custom PCB (the right motor BIN2 moves to GPIO5)
-#define USE_CUSTOM_PCB 0
-
 // --- Motor driver TB6612FNG ---
 constexpr uint8_t PIN_PWMA = 27, PIN_AIN1 = 14, PIN_AIN2 = 26;   // left motor
-constexpr uint8_t PIN_PWMB = 32, PIN_BIN1 = 25;                  // right motor
-constexpr uint8_t PIN_BIN2 = USE_CUSTOM_PCB ? 5 : 33;
+constexpr uint8_t PIN_PWMB = 32, PIN_BIN1 = 25, PIN_BIN2 = 33;   // right motor
 constexpr int PWM_FREQ_HZ = 5000, PWM_BITS = 8;
 
 // --- Encoders (input-only pins, external pull-ups) ---
